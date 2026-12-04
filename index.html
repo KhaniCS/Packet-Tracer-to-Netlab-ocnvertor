@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta name="color-scheme" content="light dark"/>
+  <title>
+   PT2NetLab — Packet Tracer converter
+  </title>
+  <link rel="stylesheet" href="./styles.css" integrity="sha384-09DdNLjHUVrPYdHCM79XJ8jaetopOcsreNAH4znuvx1V3K7Xo+qB5USxKgxT2Psx">
+ </head>
+ <body>
+  <main>
+   <header>
+    <div class="brand">
+     <span class="mark">
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+       <rect height="6" rx="1.5" width="6" x="9" y="2">
+       </rect>
+       <rect height="6" rx="1.5" width="6" x="2" y="16">
+       </rect>
+       <rect height="6" rx="1.5" width="6" x="16" y="16">
+       </rect>
+       <path d="M12 8v5M5 16v-3h14v3">
+       </path>
+      </svg>
+     </span>
+     PT2NetLab
+    </div>
+    <div class="tools">
+     <button aria-label="Toggle color theme" aria-pressed="false" class="ghost icon" id="theme" title="Toggle color theme">
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+       <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z">
+       </path>
+      </svg>
+     </button>
+     <button aria-label="Advanced settings" class="ghost icon" id="settings" title="Advanced settings">
+      <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+       <path d="M4 7h16M4 12h16M4 17h16">
+       </path>
+       <circle cx="8" cy="7" fill="var(--surface)" r="2">
+       </circle>
+       <circle cx="15" cy="12" fill="var(--surface)" r="2">
+       </circle>
+       <circle cx="10" cy="17" fill="var(--surface)" r="2">
+       </circle>
+      </svg>
+     </button>
+    </div>
+   </header>
+   <div class="hero">
+    <h1>
+     Your network. Anywhere.
+    </h1>
+    <p>
+     Convert Packet Tracer projects to NetLab, directly on your device.
+    </p>
+   </div>
+   <section aria-label="Conversion workspace" class="panel">
+    <div class="drop" id="drop">
+     <svg aria-hidden="true" class="icon upload" viewBox="0 0 24 24">
+      <path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4">
+      </path>
+     </svg>
+     <h2>
+      Drop your files here
+     </h2>
+     <p>
+      .pkt, .pka or decrypted JSON · up to 12 files · 16 MiB each
+     </p>
+     <button id="pick">
+      Browse files
+     </button>
+     <input hidden="" id="file" multiple="" type="file"/>
+    </div>
+    <div hidden="" id="queue">
+     <div class="sectionhead">
+      <h2>
+       Selected files
+       <span class="count" id="queueCount">
+       </span>
+      </h2>
+      <button class="ghost small" id="clear">
+       Clear all
+      </button>
+     </div>
+     <ul class="filelist" id="files">
+     </ul>
+    </div>
+    <div class="errorbox" hidden="" id="notice" role="status">
+    </div>
+    <button class="primary full" disabled="" id="convert">
+     Convert to NetLab
+    </button>
+    <progress aria-label="Conversion progress" hidden="" id="progress" max="1" value="0">
+    </progress>
+    <p aria-live="polite" class="status" id="status" role="status">
+     Select a file to get started.
+    </p>
+   </section>
+   <section aria-label="Conversion results" class="panel" hidden="" id="result">
+    <h2 id="resultTitle">
+     Conversion complete
+    </h2>
+    <p class="subtle" id="resultSummary">
+    </p>
+    <div id="exportActions"></div>
+    <p class="subtle" id="downloadHelp" hidden></p>
+    <div class="actions">
+     <a class="action small" href="https://netlab.thecybersecguru.com/individual" rel="noopener noreferrer" target="_blank">
+      Open NetLab ↗
+     </a>
+     <button class="ghost small" id="newBatch">
+      New batch
+     </button>
+    </div>
+    <details id="resultDetails">
+     <summary>
+      Individual files &amp; conversion details
+     </summary>
+     <div class="diagnostics">
+      <section aria-labelledby="noticesTitle">
+       <h2 id="noticesTitle">Notices <span class="count" id="noticeCount"></span></h2>
+       <ul class="filelist" id="results"></ul>
+      </section>
+      <section aria-labelledby="errorsTitle">
+       <h2 id="errorsTitle">Errors <span class="count" id="errorCount"></span></h2>
+       <ul class="filelist" id="conversionErrors"></ul>
+      </section>
+     </div>
+    </details>
+   </section>
+   <footer>
+    <div class="privacy">
+     <svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+      <path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z">
+      </path>
+      <path d="m9 12 2 2 4-4">
+      </path>
+     </svg>
+     Private by design · No files uploaded
+    </div>
+    <details>
+     <summary>
+      About PT2NetLab · v5.6 experimental
+     </summary>
+     <p>
+      Direct decoding supports the modern authenticated Packet Tracer format, tested on PT 8.2.2. Format reference:
+      <a href="https://github.com/aacanadaa/packet-tracer-pkt-format" rel="noopener noreferrer" target="_blank">
+       packet-tracer-pkt-format documentation
+      </a>
+      . Independent Twofish-128/EAX implementation. Input limit 16 MiB; decoded XML limit 64 MiB; total retained batch output limit 128 MiB. No encryption or scoring support.
+     </p>
+     <p>
+      Translation covers routers (ISR4331), switches (2960-24TT), PCs, Ethernet links, basic IPv4 and selected interface/VLAN settings. Unsupported models or features may be omitted or substituted. Review conversion notices and test imported labs. This tool is not Cisco Packet Tracer and has not undergone a formal security audit.
+     </p>
+     <p>
+      For unsupported encrypted files, decrypted JSON from
+      <a href="https://pt-convert.podik.cz/" rel="noopener noreferrer" target="_blank">
+       the original decryption utility
+      </a>
+      can still be imported.
+     </p>
+    </details>
+   </footer>
+   <dialog id="options">
+    <div class="sectionhead">
+     <h2>
+      Advanced settings
+     </h2>
+     <button aria-label="Close settings" class="ghost icon" id="closeSettings">
+      ✕
+     </button>
+    </div>
+    <label class="field">
+     <input checked="" id="serial" type="checkbox"/>
+     <span>
+      Replace serial links with Ethernet
+      <small>
+       Uses spare router ports. This is not equivalent to serial WAN behavior.
+      </small>
+     </span>
+    </label>
+    <label for="layout">
+     Device layout
+    </label>
+    <select id="layout">
+     <option value="auto">
+      Keep usable original coordinates
+     </option>
+     <option value="grid">
+      Arrange by device type
+     </option>
+    </select>
+    <details>
+     <summary>
+      Paste decrypted JSON
+     </summary>
+     <textarea id="paste" placeholder="Paste Packet Tracer JSON" spellcheck="false"></textarea>
+     <button class="small" id="usePaste">
+      Add pasted JSON to queue
+     </button>
+    </details>
+    <p class="subtle">
+     Settings apply to the next conversion.
+    </p>
+    <button class="primary full" id="doneSettings">
+     Done
+    </button>
+   </dialog>
+  </main>
+ 
+<script src="./app.js" integrity="sha384-8C1H/w/vULJzOvJt8pvmryTKb79hmGcqXYBkTHMTUYmKGo+ICqUkAl3l8Ar9LKdD"></script>
+</body>
+</html>

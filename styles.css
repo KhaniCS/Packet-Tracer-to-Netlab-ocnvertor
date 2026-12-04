@@ -31,6 +31,25 @@
     --bad: #ff98a3;
     --focus: #b9a0ff;
 }
+/* Follow the system before JavaScript loads, unless manually overridden. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: #121216;
+        --surface: #1b1b23;
+        --soft: #252530;
+        --ink: #f2eff8;
+        --muted: #aaa6bb;
+        --line: #383644;
+        --accent: #b9a0ff;
+        --onaccent: #1e1338;
+        --accentsoft: #302542;
+        --ok: #8ad9ad;
+        --warn: #efc17b;
+        --bad: #ff98a3;
+        --focus: #b9a0ff;
+    }
+}
 * {
     box-sizing: border-box;
 }
@@ -137,6 +156,9 @@ header {
     gap: 8px;
     align-items: center;
     flex-wrap: wrap;
+}
+#result > .actions {
+    margin-top: 10px;
 }
 .hero {
     text-align: center;
@@ -255,6 +277,9 @@ header {
 }
 .warn {
     color: var(--warn);
+}
+.fileitem > .delivery {
+    margin-top: 8px;
 }
 .filedetail {
     margin: 8px 0 0 46px;
@@ -416,3 +441,19 @@ dialog .sectionhead {
         gap: 2px;
     }
 }
+
+.diagnostics {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+}
+#result .diagnostics h2 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+@media(max-width: 480px) {
+    .diagnostics { grid-template-columns: minmax(0, 1fr); }
+}
+
+#usePaste { margin-top: 8px; }
