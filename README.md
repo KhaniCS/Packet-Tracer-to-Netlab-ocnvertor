@@ -4,30 +4,26 @@ Convert Cisco Packet Tracer labs into [NetLab](https://netlab.thecybersecguru.co
 
 ## Features
 
-- **Batch conversion:** up to 12 files at once, 16 MiB per file.
-- **Lab diagrams:** reconstructed source topology and assignment annotations.
+- **Batch conversion:** up to 12 files at once, 16 MB per file.
+- **Lab diagrams:** network diagrams with the original exercise instructions.
 - **Packaged output:** a ZIP containing a JSON project and PNG diagram in each lab's folder.
 - **Local processing:** files are not uploaded to a conversion server.
 
 ## Usage
 
-1. Open PT2NetLab in a current web browser.
-2. Select or drop your Packet Tracer files and click **Convert to NetLab**.
-3. Review the conversion notices and download the prepared ZIP.
-4. Extract the archive and import the JSON into [NetLab](https://netlab.thecybersecguru.com/individual). Use the accompanying PNG as a reference for the exercise.
+1. Select or drop your `.pkt` files and click **Convert to NetLab**.
+2. Review the conversion notices and download the ZIP.
+3. Extract the ZIP and import the JSON into [NetLab](https://netlab.thecybersecguru.com/individual). Use the accompanying PNG as a reference for the exercise.
 
 ## Compatibility
 
-- **`.pkt`:** primary supported format; tested with Packet Tracer 8.2.2 labs.
-- **Decrypted Packet Tracer JSON:** generally converts successfully, but diagram fidelity is reduced. Available through [Packet Tracer Converter](https://pt-convert.podik.cz/) if direct decoding fails.
-- **`.pka`:** untested.
+Designed for Cisco Packet Tracer `.pkt` files.
 
-Supports routers, switches, PCs, wired connections, basic IPv4 addressing and selected interface and VLAN configurations. Unsupported devices and configurations may be omitted or substituted, including serial links replaced with Ethernet. Activity scoring is not supported.
+Supports routers, switches, PCs, wired connections, basic IPv4 addressing and selected interface and VLAN configurations. Unsupported devices and configurations may be omitted or substituted, including serial links replaced with Ethernet.
 
 ## Troubleshooting
 
-- If downloading fails, try an alternative export option or open the converter in a full browser rather than an embedded web view.
-- If ZIP preparation fails, recover the converted project using **Raw JSON / copy fallback** in the individual file's details.
+If downloading fails, open the converter directly in a browser or try another download option.
 
 ## Acknowledgements
 
