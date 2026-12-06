@@ -358,7 +358,8 @@ progress {
 }
 .preview {
     width: 100%;
-    max-height: 360px;
+    height: auto;
+    display: block;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: var(--soft);
@@ -457,3 +458,7 @@ dialog .sectionhead {
 }
 
 #usePaste { margin-top: 8px; }
+
+.diagram-host:empty { display: none; }
+.diagram-host { margin-top: 12px; }
+.diagram-host .preview { margin: 8px 0 12px; }

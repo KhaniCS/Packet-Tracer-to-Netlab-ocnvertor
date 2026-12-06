@@ -2,14 +2,14 @@
 <html lang="en">
  <head>
   <meta charset="utf-8"/>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta name="color-scheme" content="light dark"/>
   <title>
    PT2NetLab — Packet Tracer converter
   </title>
-  <link rel="stylesheet" href="./styles.css" integrity="sha384-09DdNLjHUVrPYdHCM79XJ8jaetopOcsreNAH4znuvx1V3K7Xo+qB5USxKgxT2Psx">
+  <link rel="stylesheet" href="./styles.css" integrity="sha384-x18l+LgtO0KI8uB+msFkRU0VdBWwDqFcE5ekO3e/WH/9dolmAuEt0QeHcTzPIHRv">
  </head>
  <body>
   <main>
@@ -55,7 +55,7 @@
      Your network. Anywhere.
     </h1>
     <p>
-     Convert Packet Tracer projects to NetLab, directly on your device.
+     Convert Packet Tracer projects to NetLab and view the original lab diagrams, directly on your device.
     </p>
    </div>
    <section aria-label="Conversion workspace" class="panel">
@@ -144,7 +144,7 @@
     </div>
     <details>
      <summary>
-      About PT2NetLab · v5.6 experimental
+      About PT2NetLab · v6.0 integration preview
      </summary>
      <p>
       Direct decoding supports the modern authenticated Packet Tracer format, tested on PT 8.2.2. Format reference:
@@ -212,6 +212,6 @@
    </dialog>
   </main>
  
-<script src="./app.js" integrity="sha384-8C1H/w/vULJzOvJt8pvmryTKb79hmGcqXYBkTHMTUYmKGo+ICqUkAl3l8Ar9LKdD"></script>
+<script src="./app.js" integrity="sha384-Zasbo1J66M8DQt98U6W+bch8lL3w4upIJMEWwvvjyWLd81S+7N6KwrnqNJo3pmtz"></script>
 </body>
 </html>
