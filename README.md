@@ -1,40 +1,54 @@
 # PT2NetLab
 
-A browser-based converter for importing Cisco Packet Tracer labs into [NetLab](https://netlab.thecybersecguru.com/individual). Built to make networking exercises accessible on devices without the desktop Packet Tracer application.
+PT2NetLab converts Cisco Packet Tracer labs into projects that can be opened in [NetLab](https://netlab.thecybersecguru.com/individual), a browser-based network simulator. It is intended for networking students who want to practise existing Packet Tracer exercises on devices without the desktop application, including phones and tablets.
 
-## Features
+## Getting started
 
-- **File conversion:** `.pkt`, `.pka` and decrypted JSON.
-- **Network translation:** topology, connections, IPv4 addressing and selected interface and VLAN configurations.
-- **Original lab diagrams:** reconstructed network layouts, available annotations and assignment instructions.
-- **Batch exports:** up to 12 labs, with translated JSON and diagram PNG files packaged together.
-- **Local processing:** no server uploads, backend or external runtime dependencies.
+**Requirements:** a current web browser and a Packet Tracer `.pkt` or `.pka` file, or decrypted Packet Tracer JSON. No Packet Tracer installation is required for conversion.
+
+To run the converter yourself, download the repository and serve its `index.html`, `styles.css` and `app.js` together using a static web server. For example, if Python 3 is installed, run this command from the project directory:
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://localhost:8000) in your browser. No build step or additional application dependencies are required. Use HTTPS when hosting publicly.
 
 ## Usage
 
-1. Open the converter and select or drag in your files.
-2. Convert, review any notices and download the individual or combined ZIP archive.
-3. Extract the archive and import the JSON files into NetLab. Use the accompanying diagrams as assignment references.
+1. Select or drop your lab files into the converter (up to 12 files, 16 MiB each).
+2. Select **Convert to NetLab** and review the conversion notices and errors.
+3. Download the prepared ZIP package and extract it.
+4. Open [NetLab](https://netlab.thecybersecguru.com/individual) and import the converted JSON. Refer to the accompanying PNG for the original topology and lab annotations.
 
-**Self-hosting:** Serve `index.html`, `styles.css` and `app.js` together over HTTPS using GitHub Pages or another static web host. No build step is required. If modifying either runtime asset, update its integrity hash in `index.html`.
+For example, converting `lab.pkt` produces a package containing:
 
-## Compatibility and limitations
+```text
+lab-NetLab/
+  lab-NetLab.json
+  lab-NetLab-diagram.png
+```
 
-- Focuses on routers, switches, PCs and basic wired networks. Hardware substitutions and unsupported configurations may affect simulation behavior. Activity scoring is not supported.
-- Diagram fidelity depends on available source geometry. Decrypted JSON may lack spatial information.
-- Limits: 16 MiB per input, 64 MiB per decoded payload and up to 12 files per batch. Complex diagrams or large outputs may prevent ZIP preparation; converted JSON remains accessible through the file details.
-- Export options depend on browser capabilities. This is an experimental utility, not a formally security-audited implementation.
+Each successfully packaged lab has its own folder. The original diagram can also be previewed before downloading.
 
-## Credits
+## Compatibility and privacy
 
-Developed with AI assistance.
+- Supports routers, switches, PCs, wired connections, basic IPv4 addressing and selected interface and VLAN configurations.
+- Devices and interfaces may be substituted, including serial links with Ethernet. Some configurations, diagrams and activity instructions cannot be fully reproduced; activity scoring is not supported. Check the imported lab before relying on it.
+- Conversion takes place on your device without uploading files to a conversion server.
 
-- [Packet Tracer file format documentation](https://github.com/aacanadaa/packet-tracer-pkt-format)
-- [Packet Tracer Converter](https://pt-convert.podik.cz/) — initial JSON conversion workflow
-- [NetLab](https://netlab.thecybersecguru.com/individual) — target simulator
+## Troubleshooting and help
 
-Independent project; not affiliated with Cisco or NetLab.
+- If direct decoding fails, try decrypted JSON from [Packet Tracer Converter](https://pt-convert.podik.cz/). Some source diagram information may be unavailable in JSON input.
+- If saving fails, try another available export option or a full browser rather than an embedded web view. If ZIP preparation fails, the **Raw JSON / copy fallback** under the file's details can recover the converted project.
+- For reproducible problems, report the browser, source file type, error message and steps to reproduce through the repository's Issues tab, if enabled. Avoid sharing sensitive lab data.
+
+## Acknowledgements
+
+Developed with AI assistance. Direct decoding uses the published [Packet Tracer file format documentation](https://github.com/aacanadaa/packet-tracer-pkt-format). The [Packet Tracer Converter](https://pt-convert.podik.cz/) provides the alternative JSON workflow.
+
+An independent project; not affiliated with Cisco or NetLab.
 
 ## License
 
-[MIT License](LICENSE.txt).
+The distributed source package includes the [MIT license](LICENSE.txt).
